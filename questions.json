@@ -1,0 +1,531 @@
+{
+  "gameId": "original-or-fake-quiz",
+  "title": "Original or Fake",
+  "description": "Find the real original among AI-edited variants.",
+  "questions": [
+
+    {
+      "id": "americangothic",
+      "originalInfo": "American Gothic, by Grant Wood.",
+      "options": [
+        {
+          "id": "americangothic_og",
+          "image": "./assets/americangothic_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "americangothic_fake1",
+          "image": "./assets/americangothic_fake1.jpg",
+          "isOriginal": false
+        },
+        {
+          "id": "americangothic_fake2",
+          "image": "./assets/americangothic_fake2.jpg",
+          "isOriginal": false
+        },
+        {
+          "id": "americangothic_fake3",
+          "image": "./assets/americangothic_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "wanderer_above_the_sea_of_fog",
+      "originalInfo": "Wanderer above the Sea of Fog, by Caspar David Friedrich.",
+      "options": [
+        {
+          "id": "wanderer_og",
+          "image": "./assets/wanderer_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "wanderer_fake1",
+          "image": "./assets/wanderer_fake3.jpg",
+          "isOriginal": false
+        },
+        {
+          "id": "wanderer_fake2",
+          "image": "./assets/wanderer_fake6.png",
+          "isOriginal": false
+        },
+        {
+          "id": "wanderer_fake3",
+          "image": "./assets/wanderer_fake8.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "icarus",
+      "originalInfo": "Icarus, by Henri Matisse.",
+      "options": [
+        {
+          "id": "icarus_og",
+          "image": "./assets/Icarus_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "icarus_fake1",
+          "image": "./assets/Icarus_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "icarus_fake2",
+          "image": "./assets/Icarus_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "icarus_fake3",
+          "image": "./assets/Icarus_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "banksy_flower_thrower",
+      "originalInfo": "Love Is In The Air, by Banksy.",
+      "options": [
+        {
+          "id": "banksy_og",
+          "image": "./assets/Banksy_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "banksy_fake1",
+          "image": "./assets/Banksy_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "banksy_fake2",
+          "image": "./assets/Banksy_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "banksy_fake3",
+          "image": "./assets/Banksy_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "persistence_of_memory",
+      "originalInfo": "The Persistence of Memory, by Salvador Dalí.",
+      "options": [
+        {
+          "id": "dali_og",
+          "image": "./assets/dali_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "dali_fake1",
+          "image": "./assets/dali_fake (3).png",
+          "isOriginal": false
+        },
+        {
+          "id": "dali_fake2",
+          "image": "./assets/dali_fake (11).png",
+          "isOriginal": false
+        },
+        {
+          "id": "dali_fake3",
+          "image": "./assets/dali_fake (12).png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "girl_with_a_pearl_earring",
+      "originalInfo": "Girl with a Pearl Earring, by Johannes Vermeer.",
+      "options": [
+        {
+          "id": "earring_og",
+          "image": "./assets/earring_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "earring_fake1",
+          "image": "./assets/earring_fake (1).png",
+          "isOriginal": false
+        },
+        {
+          "id": "earring_fake2",
+          "image": "./assets/earring_fake (5).png",
+          "isOriginal": false
+        },
+        {
+          "id": "earring_fake3",
+          "image": "./assets/earring_fake (8).png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "nympheas",
+      "originalInfo": "Water Lilies, by Claude Monet.",
+      "options": [
+        {
+          "id": "nympheas_og",
+          "image": "./assets/Nymphéas_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "nympheas_fake1",
+          "image": "./assets/Nymphéas_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "nympheas_fake2",
+          "image": "./assets/Nymphéas_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "nympheas_fake3",
+          "image": "./assets/Nymphéas_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "tower-of-babel",
+      "originalInfo": "The Tower Of Babel, by Pieter Bruegel the Elder.",
+      "options": [
+        {
+          "id": "tower-of-babel-original",
+          "image": "./assets/babel_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "tower-of-babel-fake-1",
+          "image": "./assets/babel_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "tower-of-babel-fake-2",
+          "image": "./assets/babel_fake5.png",
+          "isOriginal": false
+        },
+        {
+          "id": "tower-of-babel-fake-3",
+          "image": "./assets/babel_fake6.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "vision_of_youth",
+      "originalInfo": "The Vision to the Youth Bartholomew, by Mikhail Nesterov.",
+      "options": [
+        {
+          "id": "russianlandscape_og",
+          "image": "./assets/russianlandscape_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "russianlandscape_fake1",
+          "image": "./assets/russianlandscape_fake4.png",
+          "isOriginal": false
+        },
+        {
+          "id": "russianlandscape_fake2",
+          "image": "./assets/russianlandscape_fake5.png",
+          "isOriginal": false
+        },
+        {
+          "id": "russianlandscape_fake3",
+          "image": "./assets/russianlandscape_after2.jpg",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "son_of_man",
+      "originalInfo": "The Son of Man, by René Magritte.",
+      "options": [
+        {
+          "id": "apple_og",
+          "image": "./assets/apple_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "apple_fake1",
+          "image": "./assets/apple_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "apple_fake2",
+          "image": "./assets/apple_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "apple_fake3",
+          "image": "./assets/apple_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "jaws",
+      "originalInfo": "Jaws (Book Cover), by Roger Kastel.",
+      "options": [
+        {
+          "id": "jaws_og",
+          "image": "./assets/jaws_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "jaws_fake1",
+          "image": "./assets/jaws_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "jaws_fake2",
+          "image": "./assets/jaws_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "jaws_fake3",
+          "image": "./assets/jaws_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+
+    {
+      "id": "oath_of_the_horatii",
+      "originalInfo": "The Oath of the Horatii, by Jacques-Louis David.",
+      "options": [
+        {
+          "id": "oath_og",
+          "image": "./assets/oath_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "oath_fake1",
+          "image": "./assets/oath_fake (6).png",
+          "isOriginal": false
+        },
+        {
+          "id": "oath_fake2",
+          "image": "./assets/oath_fake (7).png",
+          "isOriginal": false
+        },
+        {
+          "id": "oath_fake3",
+          "image": "./assets/oath_fake (8).png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "arnolfini_portrait",
+      "originalInfo": "The Arnolfini Portrait, by Jan van Eyck.",
+      "options": [
+        {
+          "id": "wedding_og",
+          "image": "./assets/wedding_original.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "wedding_fake1",
+          "image": "./assets/wedding_fake (3).png",
+          "isOriginal": false
+        },
+        {
+          "id": "wedding_fake2",
+          "image": "./assets/wedding_fake (4).png",
+          "isOriginal": false
+        },
+        {
+          "id": "wedding_fake3",
+          "image": "./assets/wedding_fake (5).png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "shrek",
+      "originalInfo": "Shrek (Movie Poster), DreamWorks Animation.",
+      "options": [
+        {
+          "id": "shrek_og",
+          "image": "./assets/Shrek_original.webp",
+          "isOriginal": true
+        },
+        {
+          "id": "shrek_fake1",
+          "image": "./assets/Shrek_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "shrek_fake2",
+          "image": "./assets/Shrek_fake3.png",
+          "isOriginal": false
+        },
+        {
+          "id": "shrek_fake3",
+          "image": "./assets/Shrek_fake4.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+
+    {
+      "id": "dogs_playing_poker",
+      "originalInfo": "Dogs Playing Poker, by Cassius Marcellus Coolidge.",
+      "options": [
+        {
+          "id": "pokerdog_og",
+          "image": "./assets/pokerdog_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "pokerdog_fake1",
+          "image": "./assets/pokerdog_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "pokerdog_fake2",
+          "image": "./assets/pokerdog_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "pokerdog_fake3",
+          "image": "./assets/pokerdog_fake5.png",
+          "isOriginal": false
+        }
+      ]
+    },
+	
+	{
+      "id": "girl_balloon",
+      "originalInfo": "Girl with Balloon, a mural by Banksy.",
+      "options": [
+        {
+          "id": "balloongirl_og",
+          "image": "./assets/balloongirl_og.png",
+          "isOriginal": true
+        },
+        {
+          "id": "balloongirl_fake1",
+          "image": "./assets/balloongirl_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "balloongirl_fake2",
+          "image": "./assets/balloongirl_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "balloongirl_fake3",
+          "image": "./assets/balloongirl_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "backroom",
+      "originalInfo": "still from the film Backrooms, by Kane Parsons.",
+      "options": [
+        {
+          "id": "backroom_og",
+          "image": "./assets/backroom_og.webp",
+          "isOriginal": true
+        },
+        {
+          "id": "backroom_fake1",
+          "image": "./assets/backroom_fake1.webp",
+          "isOriginal": false
+        },
+        {
+          "id": "backroom_fake2",
+          "image": "./assets/backroom_fake2.webp",
+          "isOriginal": false
+        },
+        {
+          "id": "backroom_fake3",
+          "image": "./assets/backroom_fake3.webp",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "johnpork",
+      "originalInfo": "the internet meme John Pork, a fictional virtual influencer.",
+      "options": [
+        {
+          "id": "johnpork_og",
+          "image": "./assets/johnpork_og.jpg",
+          "isOriginal": true
+        },
+        {
+          "id": "johnpork_fake1",
+          "image": "./assets/johnpork_fake1.jpg",
+          "isOriginal": false
+        },
+        {
+          "id": "johnpork_fake2",
+          "image": "./assets/johnpork_fake2.jpg",
+          "isOriginal": false
+        },
+        {
+          "id": "johnpork_fake3",
+          "image": "./assets/johnpork_fake3.jpg",
+          "isOriginal": false
+        }
+      ]
+    },
+
+    {
+      "id": "wave",
+      "originalInfo": "The Great Wave off Kanagawa, by Hokusai.",
+      "options": [
+        {
+          "id": "wave-original",
+          "image": "./assets/Wave_original.png",
+          "isOriginal": true
+        },
+        {
+          "id": "wave-fake-1",
+          "image": "./assets/Wave_fake1.png",
+          "isOriginal": false
+        },
+        {
+          "id": "wave-fake-2",
+          "image": "./assets/Wave_fake2.png",
+          "isOriginal": false
+        },
+        {
+          "id": "wave-fake-3",
+          "image": "./assets/Wave_fake3.png",
+          "isOriginal": false
+        }
+      ]
+    }
+  ]
+}
+
