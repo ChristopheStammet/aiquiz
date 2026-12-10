@@ -13,7 +13,1409 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="./icons/icon-192.png" />
-  <link rel="stylesheet" href="./quiz.css" />
+  <style>
+:root {
+  --vh: 1vh;
+  --font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.35rem;
+  --text-xl: 2rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.4rem;
+  --radius-md: 0.65rem;
+  --radius-lg: 0.9rem;
+  --radius-xl: 1rem;
+
+  --bg-deep: #090b18;
+  --bg-panel: #0e1228;
+  --bg-tile: #111530;
+  --bg-tile-hover: #171c3d;
+
+  --amber: #f5b731;
+  --amber-dim: #c4902a;
+  --ice: #5ce8ff;
+  --magenta: #ff6b9d;
+
+  --text-bright: #eef2ff;
+  --text-mid: #7a83b0;
+  --text-dim: #3a4070;
+
+  --border-quiet: #1a2050;
+  --border-active: #f5b731;
+
+  --glow-amber:
+    0 0 14px rgba(245, 183, 49, 0.50),
+    0 0 36px rgba(245, 183, 49, 0.25);
+  --glow-ice:
+    0 0 12px rgba(92, 232, 255, 0.40),
+    0 0 28px rgba(92, 232, 255, 0.18);
+
+  --color-success: #57d17b;
+  --color-success-strong: #2a9a4e;
+  --color-success-bg: rgba(87, 209, 123, 0.18);
+
+  --color-error: #ff6b6b;
+  --color-error-strong: #d94a4a;
+  --color-error-bg: rgba(255, 107, 107, 0.18);
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.42);
+
+  --transition-fast: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: calc(100 * var(--vh));
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-bright);
+  background:
+    radial-gradient(circle at top right, rgba(92, 232, 255, 0.08), transparent 26%),
+    radial-gradient(circle at top left, rgba(245, 183, 49, 0.08), transparent 24%),
+    var(--bg-deep);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -3rem;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--amber);
+  color: var(--bg-deep);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.app-shell {
+  width: min(1500px, calc(100% - var(--space-8)));
+  margin: 0 auto;
+  padding: var(--space-6) 0 var(--space-10);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.main-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.panel {
+  background: rgba(14, 18, 40, 0.92);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-panel,
+.centered-panel,
+.question-panel,
+.results-panel,
+.leaderboard-panel,
+.hud {
+  padding: var(--space-6);
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.panel-copy h2,
+.centered-panel h2,
+.results-panel h2,
+.leaderboard-panel h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+.panel-copy h2,
+.centered-panel h2,
+.results-panel h2 {
+  font-size: var(--text-xl);
+}
+
+.leaderboard-panel h3 {
+  font-size: var(--text-lg);
+}
+
+.lead,
+.supporting-text,
+.instruction-list,
+.field label,
+#error-message {
+  color: var(--text-mid);
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0 0 var(--space-5);
+}
+
+.instruction-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.start-actions {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  align-content: center;
+  padding: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field input {
+  min-height: 3.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-md);
+  background: var(--bg-tile);
+  color: var(--text-bright);
+}
+
+.field input::placeholder {
+  color: var(--text-mid);
+}
+
+.button-row,
+.quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 3.5rem;
+  padding: 0 var(--space-5);
+  border-radius: 999px;
+  border: 2px solid var(--border-quiet);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.primary-button {
+  background: var(--amber);
+  color: var(--bg-deep);
+  border-color: var(--amber);
+  box-shadow: var(--glow-amber);
+  font-weight: 800;
+}
+
+.primary-button:focus-visible {
+  background: #ffd05e;
+  border-color: #ffd05e;
+}
+
+@media (hover: hover) {
+  .primary-button:hover {
+    background: #ffd05e;
+    border-color: #ffd05e;
+  }
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--text-mid);
+  border-color: var(--border-quiet);
+  font-weight: 700;
+}
+
+.secondary-button:focus-visible {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(245, 183, 49, 0.08);
+}
+
+@media (hover: hover) {
+  .secondary-button:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(245, 183, 49, 0.08);
+  }
+}
+
+.primary-button:active,
+.secondary-button:active,
+.answer-card:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.hud-item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-tile);
+  border: 1px solid var(--border-quiet);
+}
+
+.hud-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-mid);
+}
+
+.hud-value,
+.metric-value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-layout,
+.results-layout {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: 20px;
+}
+
+.results-layout {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.answer-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  text-align: left;
+  height: clamp(260px, calc(45 * var(--vh)), 500px);
+  padding: var(--space-3);
+  border: 2px solid var(--border-quiet);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tile);
+  color: var(--text-bright);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base),
+    transform var(--transition-fast);
+  overflow: hidden;
+}
+
+.answer-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--amber);
+  opacity: 0.45;
+  transition: opacity var(--transition-base);
+}
+
+.answer-card:focus-visible {
+  border-color: rgba(245, 183, 49, 0.55);
+  background: var(--bg-tile-hover);
+  box-shadow: var(--glow-amber);
+  transform: translateY(-3px);
+}
+
+.answer-card:focus-visible::before {
+  opacity: 1;
+}
+
+.answer-card.is-focused {
+  border-color: var(--amber);
+  background: var(--bg-tile-hover);
+  box-shadow: var(--glow-amber);
+  outline: 4px solid var(--amber);
+  outline-offset: 3px;
+  transform: translateY(-3px);
+}
+
+.answer-card.is-focused::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .answer-card:hover {
+    border-color: rgba(245, 183, 49, 0.55);
+    background: var(--bg-tile-hover);
+    box-shadow: var(--glow-amber);
+    transform: translateY(-3px);
+  }
+
+  .answer-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* touch: the tapped card lights up while the finger is down */
+.answer-card:active:not(:disabled) {
+  border-color: var(--amber);
+  background: var(--bg-tile-hover);
+  box-shadow: var(--glow-amber);
+}
+
+.answer-card.is-correct {
+  border-color: var(--color-success);
+  background:
+    linear-gradient(180deg, rgba(87, 209, 123, 0.22), rgba(87, 209, 123, 0.10)),
+    var(--bg-tile-hover);
+  box-shadow:
+    0 0 0 4px rgba(87, 209, 123, 0.18),
+    0 0 22px rgba(87, 209, 123, 0.22);
+}
+
+.answer-card.is-correct::before {
+  background: var(--color-success);
+  opacity: 1;
+}
+
+.answer-card.is-correct .answer-media {
+  background:
+    radial-gradient(circle at center, rgba(87, 209, 123, 0.18), transparent 72%),
+    var(--bg-panel);
+}
+
+.answer-card.is-incorrect {
+  border-color: var(--color-error);
+  background:
+    linear-gradient(180deg, rgba(255, 107, 107, 0.24), rgba(255, 107, 107, 0.10)),
+    var(--bg-tile-hover);
+  box-shadow:
+    0 0 0 4px rgba(255, 107, 107, 0.18),
+    0 0 22px rgba(255, 107, 107, 0.24);
+}
+
+.answer-card.is-incorrect::before {
+  background: var(--color-error);
+  opacity: 1;
+}
+
+.answer-card.is-incorrect .answer-media {
+  background:
+    radial-gradient(circle at center, rgba(255, 107, 107, 0.18), transparent 72%),
+    var(--bg-panel);
+}
+
+.answer-media {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - var(--space-3));
+  background:
+    radial-gradient(circle at center, rgba(92, 232, 255, 0.08), transparent 70%),
+    var(--bg-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.answer-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.feedback-panel {
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-tile);
+  color: var(--text-bright);
+  border: 1px solid var(--border-quiet);
+}
+
+.feedback-panel.is-success {
+  color: var(--color-success);
+  background: rgba(87, 209, 123, 0.12);
+  border-color: var(--color-success-strong);
+  box-shadow: 0 0 18px rgba(87, 209, 123, 0.16);
+}
+
+.feedback-panel.is-error {
+  color: var(--color-error);
+  background: rgba(255, 107, 107, 0.14);
+  border-color: var(--color-error-strong);
+  box-shadow: 0 0 18px rgba(255, 107, 107, 0.16);
+}
+
+.results-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.metric-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-tile);
+  border: 1px solid var(--border-quiet);
+}
+
+.metric-card:first-child {
+  grid-column: 1 / -1;
+}
+
+.metric-value {
+  overflow-wrap: anywhere;
+}
+
+.metric-label {
+  color: var(--text-mid);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border-quiet);
+  vertical-align: top;
+}
+
+.leaderboard-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.leaderboard-table th {
+  color: var(--text-mid);
+  font-weight: 700;
+}
+
+.leaderboard-table tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.error-panel code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--bg-tile);
+}
+
+@media (max-width: 1100px) {
+  .hero-panel,
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .results-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.leaderboard-table tbody tr.leaderboard-row-highlight {
+  background: rgba(245, 183, 49, 0.18);
+}
+
+.leaderboard-row-current td {
+  font-weight: 700;
+}
+
+.leaderboard-row-separator td {
+  text-align: center;
+  color: var(--text-mid);
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100%, calc(100% - var(--space-4)));
+    padding-top: var(--space-4);
+  }
+
+  .hero-panel,
+  .question-panel,
+  .results-panel,
+  .leaderboard-panel,
+  .hud,
+  .centered-panel {
+    padding: var(--space-4);
+  }
+
+  .answer-grid,
+  .results-metrics,
+  .hud {
+    grid-template-columns: 1fr;
+  }
+
+  .answer-card {
+    min-height: auto;
+  }
+
+  .button-row,
+  .quiz-controls {
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
+
+.threeimgs {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.threeimgs__item {
+  flex: 1 1 220px;
+  max-width: 320px;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.threeimgs__item img {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.stats-block {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.stats-entry {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tile);
+}
+
+.stats-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.stats-entry-title {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+
+.stats-entry-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stats-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-quiet);
+  color: var(--text-mid);
+  font-size: var(--text-xs);
+}
+
+.stats-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.stats-column-label {
+  margin: 0 0 var(--space-3);
+  color: var(--text-mid);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stats-variants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.stats-image-card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stats-image-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - var(--space-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.stats-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.stats-image-meta {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stats-image-title {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.stats-image-text {
+  color: var(--text-mid);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.stats-empty-note {
+  padding: var(--space-4);
+  border: 1px dashed var(--border-quiet);
+  border-radius: var(--radius-md);
+  color: var(--text-mid);
+  background: var(--bg-panel);
+}
+
+@media (max-width: 1000px) {
+  .stats-entry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-variants-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-variants-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.name-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.leaderboard-notice {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-error-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.leaderboard-notice[hidden] {
+  display: none;
+}
+
+/* ===== Start screen: large, centred touch buttons ===== */
+.start-actions .primary-button,
+.start-actions .secondary-button {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 8.5rem;
+  font-size: 2.6rem;
+  letter-spacing: 0.03em;
+}
+
+.start-actions .secondary-button {
+  border-width: 3px;
+  border-color: var(--amber-dim);
+  color: var(--text-bright);
+}
+
+/* ===== Name screen: fills and centres on the display ===== */
+body[data-screen="name"] .app-shell {
+  width: min(1800px, calc(100% - var(--space-8)));
+  padding-block: var(--space-4);
+}
+
+#screen-name.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(calc(100 * var(--vh)) - 2 * var(--space-4));
+}
+
+.name-panel {
+  width: 100%;
+  padding: clamp(var(--space-3), calc(2.2 * var(--vh)), var(--space-6)) var(--space-8);
+  text-align: center;
+}
+
+.name-panel h2 {
+  font-size: clamp(1.8rem, calc(4.2 * var(--vh)), 3rem);
+}
+
+.name-panel .lead {
+  margin-inline: auto;
+  font-size: clamp(1rem, calc(2.2 * var(--vh)), 1.35rem);
+}
+
+.name-form {
+  display: grid;
+  gap: clamp(0.6rem, calc(1.8 * var(--vh)), 1.5rem);
+}
+
+.name-panel .field {
+  justify-items: center;
+}
+
+.name-display {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 46rem);
+  min-height: clamp(3.5rem, calc(8 * var(--vh)), 5rem);
+  padding: 0 var(--space-5);
+  overflow: hidden;
+  border: 2px solid var(--amber);
+  border-radius: var(--radius-md);
+  background: var(--bg-tile);
+  box-shadow: var(--glow-amber);
+  font-size: clamp(1.6rem, calc(3.6 * var(--vh)), 2.4rem);
+  white-space: pre;
+}
+
+.name-display-text.is-placeholder {
+  color: var(--text-mid);
+}
+
+.name-display.is-empty .name-caret {
+  order: -1;
+}
+
+.name-caret {
+  flex: none;
+  width: 3px;
+  height: 1.1em;
+  margin: 0 2px;
+  background: var(--amber);
+  animation: name-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes name-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.name-panel .field > span {
+  color: var(--text-mid);
+  font-size: var(--text-sm);
+}
+
+.name-form .button-row {
+  justify-content: center;
+}
+
+.name-form .primary-button {
+  width: min(100%, 36rem);
+  min-height: clamp(3.5rem, calc(9 * var(--vh)), 6rem);
+  font-size: clamp(1.4rem, calc(3 * var(--vh)), 2rem);
+}
+
+/* ===== On-screen keyboard: same look as the answer cards ===== */
+.osk {
+  --osk-gap: clamp(0.4rem, calc(1.1 * var(--vh)), 0.75rem);
+  --osk-key-h: clamp(3.25rem, calc(8.6 * var(--vh)), 6.25rem);
+  display: grid;
+  gap: var(--osk-gap);
+  padding: clamp(0.5rem, calc(1.5 * var(--vh)), 1.25rem);
+  background:
+    radial-gradient(circle at top, rgba(245, 183, 49, 0.07), transparent 60%),
+    var(--bg-panel);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 1px 0 rgba(245, 183, 49, 0.22), var(--shadow-md);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.osk-row {
+  display: flex;
+  gap: var(--osk-gap);
+}
+
+.osk-key {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--osk-key-h);
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-quiet);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tile);
+  color: var(--text-bright);
+  font-size: clamp(1.4rem, calc(3.6 * var(--vh)), 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-base),
+    background var(--transition-base),
+    box-shadow var(--transition-base),
+    color var(--transition-base);
+}
+
+/* the amber accent bar of the answer cards */
+.osk-key::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--amber);
+  opacity: 0.4;
+  transition: opacity var(--transition-base);
+}
+
+@media (hover: hover) {
+  .osk-key:hover {
+    border-color: rgba(245, 183, 49, 0.55);
+    background: var(--bg-tile-hover);
+  }
+
+  .osk-key:hover::before {
+    opacity: 1;
+  }
+}
+
+.osk-key:active,
+.osk-key.is-pressed {
+  transform: scale(0.95);
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-amber);
+}
+
+.osk-key:active::before,
+.osk-key.is-pressed::before {
+  opacity: 0;
+}
+
+/* function keys: smaller labels, their own accent colour */
+.osk-key[data-action] {
+  font-size: clamp(0.8rem, min(calc(2.5 * var(--vh)), 2vw), 1.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ice);
+}
+
+.osk-key[data-action]::before {
+  background: var(--ice);
+}
+
+.osk-key[data-action="backspace"] {
+  color: var(--magenta);
+}
+
+.osk-key[data-action="backspace"]::before {
+  background: var(--magenta);
+}
+
+.osk-key[data-action="space"] {
+  color: var(--text-mid);
+  letter-spacing: 0.3em;
+}
+
+.osk-key[data-action="space"]::before {
+  background: var(--amber);
+}
+
+.osk-key[data-action]:active,
+.osk-key[data-action].is-pressed {
+  color: var(--bg-deep);
+}
+
+/* Shift while it is on */
+.osk-key.is-active {
+  border-color: var(--amber);
+  background: rgba(245, 183, 49, 0.16);
+  color: var(--amber);
+  box-shadow: var(--glow-amber);
+}
+
+.osk-key.is-active::before {
+  background: var(--amber);
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .start-actions .primary-button,
+  .start-actions .secondary-button {
+    min-height: 6rem;
+    font-size: 2rem;
+  }
+
+  .name-panel {
+    padding: var(--space-4);
+  }
+
+  .osk {
+    padding: var(--space-3);
+  }
+}
+
+@supports (height: 1dvh) {
+  :root {
+    --vh: 1dvh;
+  }
+}
+
+/* ===== iPad kiosk hardening ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+img {
+  -webkit-user-drag: none;
+  pointer-events: none; /* no long-press "save image" menu */
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* the hidden entrance to the staff area: a comfortably large, invisible tap target */
+.admin-trigger {
+  display: inline-block;
+  padding: 14px 24px;
+  margin: -14px -24px;
+}
+
+/* ===== Staff area ===== */
+body.admin-open {
+  overflow: hidden;
+}
+
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(5, 6, 14, 0.94);
+}
+
+.admin-overlay[hidden],
+.admin-view[hidden] {
+  display: none;
+}
+
+.admin-card {
+  width: min(100%, 62rem);
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-6);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.admin-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.admin-card h3 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--amber);
+}
+
+.admin-card small {
+  color: var(--text-mid);
+  font-weight: 400;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.admin-close {
+  min-height: 3.25rem;
+}
+
+.admin-summary {
+  margin: var(--space-3) 0 var(--space-1);
+  line-height: 1.7;
+}
+
+.admin-pin-display {
+  min-height: 3.5rem;
+  margin: var(--space-4) 0;
+  text-align: center;
+  font-size: 2.6rem;
+  letter-spacing: 0.4em;
+  color: var(--amber);
+}
+
+.admin-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: 24rem;
+  margin: 0 auto var(--space-5);
+}
+
+.admin-key {
+  min-height: 4.5rem;
+  border: 2px solid var(--border-quiet);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tile);
+  color: var(--text-bright);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.admin-key:active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--bg-deep);
+}
+
+.admin-wide-button {
+  display: block;
+  min-width: 12rem;
+  margin: 0 auto;
+}
+
+.admin-exports {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.admin-export-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tile);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-md);
+}
+
+.admin-export-row > span {
+  flex: 1;
+}
+
+.admin-small-button {
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--border-quiet);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.admin-small-button[hidden],
+.admin-export-row[hidden] {
+  display: none;
+}
+
+.admin-small-button:active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--bg-deep);
+}
+
+.admin-small-button.is-danger {
+  border-color: var(--color-error-strong);
+  color: var(--color-error);
+}
+
+.admin-small-button[data-confirming] {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.admin-message {
+  min-height: 1.5rem;
+  margin: var(--space-4) 0;
+}
+
+.admin-message.is-ok {
+  color: var(--color-success);
+}
+
+.admin-message.is-error {
+  color: var(--color-error);
+}
+
+.admin-message.is-warn {
+  color: var(--amber);
+}
+
+.admin-confirm {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.admin-entries-wrap {
+  max-height: 22rem;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--radius-md);
+}
+
+.admin-entries {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.admin-entries th,
+.admin-entries td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-quiet);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-entries th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  color: var(--text-mid);
+}
+
+.admin-maintenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .admin-export-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* larger touch targets for the buttons between questions */
+.quiz-controls .primary-button,
+.results-panel .primary-button {
+  min-height: 4.5rem;
+  padding: 0 var(--space-8);
+  font-size: 1.35rem;
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,7 +1432,8 @@
               Compare four related images. One is the original; the other three are AI-edited variants.
             </p>
             <ul class="instruction-list" aria-label="How to play">
-              <li>Tap an image to choose it.</li>
+              <li>Tap an image to choose it. With a keyboard: arrow keys or W A S D to move, I or Q to confirm and to continue.</li>
+              <li>Every round shows <strong id="questions-per-run">10</strong> randomly chosen artworks.</li>
               <li>After the last question you can enter a name and see where you rank on the leaderboard.</li>
               <li>Every artwork was manipulated using "Generative Fill" by Adobe Firefly (as seen in the example below).</li>
             </ul>
@@ -268,7 +1671,7 @@
             <button type="button" class="admin-small-button" data-export="leaderboard" data-mode="download">Download</button>
           </div>
           <div class="admin-export-row">
-            <span>Artwork statistics <small>(CSV)</small></span>
+            <span>Artwork statistics <small>(CSV, all shared sessions + this iPad)</small></span>
             <button type="button" class="admin-small-button" data-export="stats" data-mode="share">Share / Save</button>
             <button type="button" class="admin-small-button" data-export="stats" data-mode="download">Download</button>
           </div>
@@ -277,9 +1680,25 @@
             <button type="button" class="admin-small-button" data-export="backup" data-mode="share">Share / Save</button>
             <button type="button" class="admin-small-button" data-export="backup" data-mode="download">Download</button>
           </div>
+          <div class="admin-export-row">
+            <span>Statistics for sharing <small>(JSON, new answers only: upload it to the <code>data</code> folder of the website)</small></span>
+            <button type="button" class="admin-small-button" data-export="sharing" data-mode="share">Share / Save</button>
+            <button type="button" class="admin-small-button" data-export="sharing" data-mode="download">Download</button>
+          </div>
+          <div id="admin-last-batch-row" class="admin-export-row" hidden>
+            <span>Last sharing file, again <small id="admin-last-batch-name"></small></span>
+            <button type="button" class="admin-small-button" data-export="lastbatch" data-mode="share">Share / Save</button>
+            <button type="button" class="admin-small-button" data-export="lastbatch" data-mode="download">Download</button>
+          </div>
         </div>
 
         <p id="admin-message" class="admin-message" role="status"></p>
+
+        <h3>Shared statistics <small>(files in the <code>data</code> folder of the website)</small></h3>
+        <p id="admin-shared" class="admin-summary"></p>
+        <div class="admin-maintenance">
+          <button id="admin-reload-shared" type="button" class="admin-small-button">Reload from website</button>
+        </div>
 
         <h3>Runs <small>(newest first)</small></h3>
         <div class="admin-entries-wrap">
@@ -313,10 +1732,20 @@
       keyboardLayout: 'qwertz',           // 'qwertz' | 'qwerty' | 'azerty'
       keyboardRepeatDelayMs: 420,
       keyboardRepeatIntervalMs: 70,
-      idleResetSeconds: 90,               // back to the start screen after this long without a touch; 0 = never
-      adminPin: '111317',                   // CHANGE THIS before deploying
+      idleResetSeconds: 180,              // back to the start screen after this long without a touch or key press; 0 = never
+      controlsNextDelayMs: 400,           // keys: ignore "continue" for this long after an answer, so feedback cannot be skipped by accident
+      adminPin: '1234',                   // CHANGE THIS before deploying
       adminTapCount: 7,                   // taps on the small heading of the start screen ...
-      adminTapWindowMs: 5000              // ... within this time open the staff area
+      adminTapWindowMs: 5000,             // ... within this time open the staff area
+      questionsPerRun: 10,                // random artworks per round; 0 = all of them
+      deviceLabel: '',                    // optional name of this iPad ("lobby"), used in exported file names
+      sharedStats: {
+        folder: './data/',                // folder next to index.html that holds the uploaded statistics files
+        githubRepo: '',                   // 'owner/repository'; empty = worked out from the web address
+        githubSubfolder: '',              // only if index.html is not in the top folder of the repository
+        githubBranch: '',                 // empty = the default branch
+        refreshMinutes: 15
+      }
     };
   
     const KEYBOARD_LETTERS = {
@@ -327,6 +1756,7 @@
     const KEYBOARD_ACCENTS = ['éèêëàâäçœæ', 'öôòóïîìíõø', 'üûùúñßÿåš', 'žčćńłśż'];
     const FORBIDDEN_KEYS = ['__proto__', 'constructor', 'prototype'];
     const BACKUP_FORMAT = 'original-or-fake-backup';
+    const SHARE_FORMAT = 'original-or-fake-stats';
   
     const state = {
       data: null,
@@ -352,7 +1782,12 @@
       pendingImport: null,
       confirmTimer: null,
       wakeLock: null,
-      storagePersistRequested: false
+      storagePersistRequested: false,
+      shared: null,
+      sharedLoading: false,
+      keyNav: false,
+      focusIndex: 0,
+      answeredAt: 0
     };
   
     const $ = (id) => document.getElementById(id);
@@ -392,6 +1827,11 @@
       adminPanel: $('admin-panel'),
       adminSummary: $('admin-summary'),
       adminStorage: $('admin-storage'),
+    adminShared: $('admin-shared'),
+    adminReloadShared: $('admin-reload-shared'),
+    adminLastBatchRow: $('admin-last-batch-row'),
+    adminLastBatchName: $('admin-last-batch-name'),
+    runLength: $('questions-per-run'),
       adminMessage: $('admin-message'),
       adminEntriesBody: $('admin-entries-body'),
       adminImportFile: $('admin-import-file'),
@@ -557,6 +1997,240 @@
     function readMeta() {
       try { return store.read('meta', {}); } catch (error) { return {}; }
     }
+
+
+    /* ---------- statistics shared between iPads ---------- */
+
+    // How it fits together:
+    //  * Every answer is counted on the iPad (local statistics).
+    //  * "Statistics for sharing" exports only the answers that were not exported before, as one file ("batch")
+    //    with a unique id. The file is uploaded by hand to the data folder of the website.
+    //  * Every iPad reads all batch files in that folder and adds them to its own counts, EXCEPT batches it exported
+    //    itself (its own counts already contain them), so nothing is counted twice.
+    const writeMeta = (meta) => store.write('meta', meta);
+
+    // Adds the counters of `source` to `target`; both are { questionId: { optionId: count } }.
+    function addCounts(target, source) {
+      Object.keys(source).forEach((questionId) => {
+        if (!hasOwn(target, questionId)) target[questionId] = {};
+        Object.keys(source[questionId]).forEach((optionId) => {
+          const current = hasOwn(target[questionId], optionId) ? target[questionId][optionId] : 0;
+          target[questionId][optionId] = current + source[questionId][optionId];
+        });
+      });
+      return target;
+    }
+
+    const sumCounts = (stats) => Object.values(stats).reduce(
+      (sum, chosen) => sum + Object.values(chosen).reduce((inner, count) => inner + count, 0), 0);
+
+    // What this iPad has already put into sharing files.
+    function statsExportState(meta) {
+      const saved = isPlainObject(meta.statsExported) ? meta.statsExported : {};
+      return {
+        totals: sanitizeStats(saved.totals),
+        batchIds: Array.isArray(saved.batchIds) ? saved.batchIds.filter((id) => typeof id === 'string') : []
+      };
+    }
+
+    // Answers on this iPad that are not in any sharing file yet.
+    function computeUnsharedStats(meta) {
+      const local = sanitizeStats(readStats());
+      const done = statsExportState(meta).totals;
+      const unshared = {};
+      Object.keys(local).forEach((questionId) => {
+        Object.keys(local[questionId]).forEach((optionId) => {
+          const already = hasOwn(done, questionId) && hasOwn(done[questionId], optionId) ? done[questionId][optionId] : 0;
+          const extra = local[questionId][optionId] - already;
+          if (extra > 0) {
+            if (!hasOwn(unshared, questionId)) unshared[questionId] = {};
+            unshared[questionId][optionId] = extra;
+          }
+        });
+      });
+      return unshared;
+    }
+
+    function parseBatch(raw, file) {
+      if (!isPlainObject(raw) || raw.format !== SHARE_FORMAT || raw.gameId !== state.data.gameId) return null;
+      const stats = sanitizeStats(raw.stats);
+      if (!sumCounts(stats)) return null; // nothing usable in it
+      const created = new Date(raw.createdAt);
+      return {
+        file,
+        batchId: typeof raw.batchId === 'string' && raw.batchId ? raw.batchId.slice(0, 80) : 'file:' + file,
+        createdAt: Number.isNaN(created.getTime()) ? '' : created.toISOString(),
+        label: collapseWhitespace(raw.deviceLabel).slice(0, 40),
+        answers: sumCounts(stats),
+        stats
+      };
+    }
+
+    function readSharedCache() {
+      try {
+        const cache = store.read('shared', {});
+        const batches = (Array.isArray(cache.batches) ? cache.batches : []).map((batch) => {
+          if (!isPlainObject(batch) || typeof batch.batchId !== 'string' || !batch.batchId) return null;
+          const stats = sanitizeStats(batch.stats);
+          return {
+            file: String(batch.file || ''), batchId: batch.batchId, createdAt: String(batch.createdAt || ''),
+            label: String(batch.label || ''), answers: sumCounts(stats), stats
+          };
+        }).filter(Boolean);
+        return { fetchedAt: Number(cache.fetchedAt) || 0, source: String(cache.source || ''), batches, error: '' };
+      } catch (error) {
+        return { fetchedAt: 0, source: '', batches: [], error: '' };
+      }
+    }
+
+    // Shared batches that count for this iPad: each id once, and never the ones it exported itself.
+    function getForeignBatches() {
+      const own = new Set(statsExportState(readMeta()).batchIds);
+      const seen = new Set();
+      return ((state.shared && state.shared.batches) || []).filter((batch) => {
+        if (own.has(batch.batchId) || seen.has(batch.batchId)) return false;
+        seen.add(batch.batchId);
+        return true;
+      });
+    }
+
+    // Everything the statistics panel shows: all shared sessions plus this iPad.
+    function getCombinedStats() {
+      const combined = {};
+      getForeignBatches().forEach((batch) => addCounts(combined, batch.stats));
+      return addCounts(combined, sanitizeStats(readStats()));
+    }
+
+    // GitHub Pages cannot list a folder, so the file names come from the GitHub API (names only; the
+    // files themselves are read from the website). Anywhere else, an optional data/index.json lists them.
+    function githubCandidates() {
+      const cfg = CONFIG.sharedStats;
+      const folder = cfg.folder.replace(/^\.\//, '').replace(/\/+$/, '');
+      const make = (repo, subfolder) => ({ repo, path: [subfolder, folder].filter(Boolean).join('/') });
+      if (cfg.githubRepo) return [make(cfg.githubRepo, cfg.githubSubfolder)];
+
+      const host = window.location.hostname;
+      if (!host.endsWith('.github.io')) return [];
+      const owner = host.slice(0, -'.github.io'.length);
+      const segments = window.location.pathname.split('/').filter(Boolean);
+      if (segments.length && segments[segments.length - 1].includes('.')) segments.pop(); // index.html
+      const candidates = [];
+      if (segments.length) candidates.push(make(owner + '/' + segments[0], segments.slice(1).join('/'))); // project site
+      candidates.push(make(owner + '/' + owner + '.github.io', segments.join('/')));                      // user site
+      return candidates;
+    }
+
+    const isBatchFileName = (name) => typeof name === 'string' && /\.json$/i.test(name) && !name.includes('/') && name.toLowerCase() !== 'index.json';
+
+    async function listFromGithub() {
+      for (const { repo, path } of githubCandidates()) {
+        const branch = CONFIG.sharedStats.githubBranch ? '?ref=' + encodeURIComponent(CONFIG.sharedStats.githubBranch) : '';
+        const response = await fetch('https://api.github.com/repos/' + repo + '/contents/' + path + branch,
+          { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+        if (response.status === 404) continue;
+        if (!response.ok) throw new Error('GitHub answered HTTP ' + response.status);
+        const listing = await response.json();
+        if (!Array.isArray(listing)) continue;
+        return listing.filter((item) => item && item.type === 'file' && isBatchFileName(item.name)).map((item) => item.name);
+      }
+      return null;
+    }
+
+    async function listFromManifest() {
+      const response = await fetch(CONFIG.sharedStats.folder + 'index.json', { cache: 'no-store' });
+      if (!response.ok) return null;
+      const list = await response.json();
+      return Array.isArray(list) ? list.filter(isBatchFileName) : null;
+    }
+
+    async function discoverSharedFiles() {
+      let githubError = null;
+      try {
+        const names = await listFromGithub();
+        if (names) return { names, source: 'GitHub folder' };
+      } catch (error) { githubError = error; }
+      const manifest = await listFromManifest().catch(() => null);
+      if (manifest) return { names: manifest, source: 'index.json list' };
+      if (githubError) throw githubError;
+      return { names: [], source: 'no data folder found' };
+    }
+
+    // Reads all sharing files. If something is not reachable (no network ...), the last result is kept.
+    async function loadSharedStats() {
+      if (!state.data || state.sharedLoading) return;
+      state.sharedLoading = true;
+      const previous = state.shared || readSharedCache();
+      try {
+        const { names, source } = await discoverSharedFiles();
+        const known = new Map(previous.batches.map((batch) => [batch.file, batch]));
+        const loaded = await Promise.all(names.map(async (name) => {
+          try {
+            const response = await fetch(CONFIG.sharedStats.folder + encodeURIComponent(name), { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return parseBatch(await response.json(), name);
+          } catch (error) {
+            return known.get(name) || null;
+          }
+        }));
+        const seen = new Set();
+        const batches = loaded.filter((batch) => batch && !seen.has(batch.batchId) && seen.add(batch.batchId)); // each id once
+        state.shared = { fetchedAt: Date.now(), source, batches, error: '' };
+        try { store.write('shared', state.shared); } catch (error) { console.warn('Shared statistics not cached:', error); }
+      } catch (error) {
+        console.warn('Shared statistics could not be loaded:', error);
+        state.shared = { ...previous, error: error.message };
+      } finally {
+        state.sharedLoading = false;
+      }
+    }
+
+    function refreshSharedStatsIfStale() {
+      const age = Date.now() - ((state.shared && state.shared.fetchedAt) || 0);
+      if (age > CONFIG.sharedStats.refreshMinutes * 60000) loadSharedStats();
+    }
+
+    // The file for the "Statistics for sharing" button. Nothing is marked as exported until it was delivered.
+    function buildSharingExport() {
+      const meta = readMeta();
+      const stats = computeUnsharedStats(meta);
+      const answers = sumCounts(stats);
+      if (!answers) return null;
+      if (typeof meta.deviceId !== 'string' || !meta.deviceId) {
+        meta.deviceId = Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+        writeMeta(meta);
+      }
+      const now = new Date();
+      const label = CONFIG.deviceLabel || meta.deviceId;
+      const batch = {
+        format: SHARE_FORMAT,
+        version: 1,
+        gameId: state.data.gameId,
+        batchId: meta.deviceId + '-' + now.getTime().toString(36),
+        deviceLabel: label,
+        createdAt: now.toISOString(),
+        answers,
+        stats
+      };
+      const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || meta.deviceId;
+      const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map((n) => String(n).padStart(2, '0')).join('');
+      return {
+        kind: 'sharing',
+        filename: 'original-or-fake-stats_' + slug + '_' + localDateStamp() + '_' + time + '.json',
+        mime: 'application/json',
+        content: JSON.stringify(batch, null, 2) + '\n',
+        batch,
+        countsAsExport: false
+      };
+    }
+
+    function commitSharingExport(file) {
+      const meta = readMeta();
+      const exported = statsExportState(meta);
+      addCounts(exported.totals, file.batch.stats);
+      meta.statsExported = { totals: exported.totals, batchIds: [...exported.batchIds, file.batch.batchId] };
+      meta.lastBatch = { filename: file.filename, content: file.content }; // lets staff download it again
+      writeMeta(meta);
+    }
   
     // Safari may clear website data of a rarely used site. Ask for protection once (best effort).
     function requestPersistentStorage() {
@@ -677,7 +2351,7 @@
   
     // Hardest first: ranked by the share of wrong answers, so a question that was simply shown more often does not win.
     function getQuestionStats() {
-      const raw = readStats();
+      const raw = getCombinedStats();
       return state.data.questions
         .map((question) => {
           const chosen = hasOwn(raw, question.id) && isPlainObject(raw[question.id]) ? raw[question.id] : {};
@@ -767,7 +2441,9 @@
         return;
       }
       const totalAnswers = statsList.reduce((sum, item) => sum + item.shownCount, 0);
-      elements.statsSummary.textContent = totalAnswers + ' answers in total for ' + statsList.length + ' artworks.';
+      const sharedCount = getForeignBatches().length;
+      elements.statsSummary.textContent = totalAnswers + ' answers in total for ' + statsList.length + ' artworks' +
+        (sharedCount ? ' (including ' + sharedCount + ' shared file' + (sharedCount === 1 ? '' : 's') + ' from other sessions).' : '.');
       elements.statsHardest.innerHTML = statsList.map(renderStatsEntry).join('');
     }
   
@@ -811,7 +2487,9 @@
         validateQuizData(data);
         state.data = data;
         document.title = data.title || 'Original or Fake';
+        elements.runLength.textContent = String(getRunLength());
         showScreen('start');
+        loadSharedStats(); // in the background
       } catch (error) {
         console.error('Failed to load quiz data:', error);
         elements.errorDetail.textContent = 'Details: ' + error.message;
@@ -819,8 +2497,15 @@
       }
     }
   
+    // How many artworks one round shows (never more than there are).
+    function getRunLength() {
+      const total = state.data.questions.length;
+      const wanted = Math.floor(CONFIG.questionsPerRun) || total;
+      return Math.max(1, Math.min(total, wanted));
+    }
+
     function prepareGameQuestions() {
-      state.questions = shuffleArray(state.data.questions).map((question) => ({
+      state.questions = shuffleArray(state.data.questions).slice(0, getRunLength()).map((question) => ({
         ...question,
         options: shuffleArray(question.options)
       }));
@@ -1023,6 +2708,8 @@
           </span>
         </button>
       `).join('');
+      state.focusIndex = 0;
+      updateCursor(false);
     }
   
     function getAnswerCards() {
@@ -1041,6 +2728,7 @@
         const isSelected = option.id === selectedOptionId;
         const isOriginal = Boolean(option.isOriginal);
         card.disabled = true;
+        card.classList.remove('is-focused');
         card.classList.toggle('is-selected', isSelected);
         card.classList.toggle('is-correct', isOriginal);
         card.classList.toggle('is-incorrect', isSelected && !isOriginal);
@@ -1056,6 +2744,7 @@
   
       stopTimer();
       state.questionAnswered = true;
+      state.answeredAt = performance.now();
       recordQuestionStat(question, optionId);
   
       const originalInfo = question.originalInfo || 'the original artwork';
@@ -1072,6 +2761,59 @@
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
     }
   
+    /* ---------- keyboard controls: arrow keys / W A S D move, I or Q confirm and continue ---------- */
+
+    const MOVE_KEYS = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down' };
+    const CONFIRM_KEYS = ['i', 'q'];
+
+    // The cursor is only drawn once the keyboard has been used, so touch visitors never see a pre-selected image.
+    function updateCursor(scrollIntoView) {
+      const cards = getAnswerCards();
+      cards.forEach((card, index) => {
+        card.classList.toggle('is-focused', state.keyNav && !state.questionAnswered && index === state.focusIndex);
+      });
+      if (scrollIntoView && state.keyNav && cards[state.focusIndex]) {
+        cards[state.focusIndex].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    // The four images form a 2 x 2 grid: 0 1 / 2 3. Moving past an edge does nothing.
+    function moveCursor(direction) {
+      const index = state.focusIndex;
+      if (direction === 'left' && index % 2 === 1) state.focusIndex = index - 1;
+      else if (direction === 'right' && index % 2 === 0) state.focusIndex = index + 1;
+      else if (direction === 'up' && index >= 2) state.focusIndex = index - 2;
+      else if (direction === 'down' && index < 2) state.focusIndex = index + 2;
+    }
+
+    function handleQuizKeydown(e) {
+      if (state.activeScreen !== 'quiz' || state.adminOpen || e.ctrlKey || e.metaKey || e.altKey) return;
+      const key = String(e.key).toLowerCase();
+
+      if (hasOwn(MOVE_KEYS, key)) {
+        e.preventDefault();
+        if (state.questionAnswered) return;
+        if (state.keyNav) moveCursor(MOVE_KEYS[key]);
+        state.keyNav = true; // the first key press only shows the cursor on the first image
+        updateCursor(true);
+        return;
+      }
+
+      if (CONFIRM_KEYS.includes(key)) {
+        e.preventDefault();
+        if (e.repeat) return; // a held key must not answer and skip ahead in one go
+        if (state.questionAnswered) {
+          if (performance.now() - state.answeredAt >= CONFIG.controlsNextDelayMs) handleNextQuestion();
+        } else if (!state.keyNav) {
+          state.keyNav = true;
+          updateCursor(true);
+        } else {
+          const card = getAnswerCards()[state.focusIndex];
+          if (card) handleAnswerSelection(card.dataset.optionId);
+        }
+      }
+    }
+
     function handleNextQuestion() {
       if (!state.questionAnswered) return;
       scrollToTop();
@@ -1151,6 +2893,7 @@
       state.pendingRun = null;
       showScreen('start');
       scrollToTop();
+      refreshSharedStatsIfStale();
     }
   
     /* ---------- kiosk behaviour: idle reset, screen wake lock ---------- */
@@ -1222,11 +2965,12 @@
     function buildBackupJson() {
       return JSON.stringify({
         format: BACKUP_FORMAT,
-        version: 1,
+        version: 2,
         gameId: state.data.gameId,
         exportedAt: new Date().toISOString(),
         entries: readEntries(),
-        stats: sanitizeStats(readStats())
+        stats: sanitizeStats(readStats()),
+        statsExport: statsExportState(readMeta())
       }, null, 2) + '\n';
     }
   
@@ -1237,6 +2981,13 @@
       }
       if (kind === 'stats') {
         return { filename: 'original-or-fake-statistics-' + day + '.csv', mime: 'text/csv', content: buildStatsCsv(), countsAsExport: false };
+      }
+      if (kind === 'sharing') return buildSharingExport();
+      if (kind === 'lastbatch') {
+        const last = readMeta().lastBatch;
+        return last && last.content
+          ? { kind: 'lastbatch', filename: last.filename, mime: 'application/json', content: last.content, countsAsExport: false }
+          : null;
       }
       return { filename: 'original-or-fake-backup-' + day + '.json', mime: 'application/json', content: buildBackupJson(), countsAsExport: true };
     }
@@ -1309,6 +3060,21 @@
         elements.adminStorage.textContent = 'Storage protection: unknown. Export regularly.';
       }
   
+      // sharing of statistics
+      const unshared = (() => { try { return sumCounts(computeUnsharedStats(meta)); } catch (error) { return 0; } })();
+      const foreign = getForeignBatches();
+      const shared = state.shared || { fetchedAt: 0, source: '', error: '' };
+      const loadedAt = shared.fetchedAt ? new Date(shared.fetchedAt).toLocaleString() : 'not yet';
+      elements.adminShared.innerHTML =
+        '<strong>' + unshared + '</strong> answers on this iPad not shared yet &middot; ' +
+        'shared files from other sessions: <strong>' + foreign.length + '</strong> (' +
+        '<strong>' + foreign.reduce((sum, batch) => sum + batch.answers, 0) + '</strong> answers) &middot; ' +
+        'loaded: ' + escapeHtml(loadedAt) + (shared.source ? ' (' + escapeHtml(shared.source) + ')' : '') +
+        (shared.error ? ' &middot; <span class="admin-message is-error">' + escapeHtml(shared.error) + '</span>' : '');
+      const lastBatch = meta.lastBatch;
+      elements.adminLastBatchRow.hidden = !(lastBatch && lastBatch.filename);
+      elements.adminLastBatchName.textContent = lastBatch && lastBatch.filename ? '(' + lastBatch.filename + ')' : '';
+
       elements.adminPanel.querySelectorAll('[data-mode="share"]').forEach((button) => { button.hidden = !canShareFiles(); });
   
       const newestFirst = [...entries].sort((a, b) => (Date.parse(b.finishedAt) || 0) - (Date.parse(a.finishedAt) || 0));
@@ -1417,11 +3183,16 @@
         if (backup.gameId !== state.data.gameId) throw new Error('This backup belongs to a different game.');
         const entries = backup.entries.map(normalizeEntry).filter(Boolean);
         const stats = sanitizeStats(backup.stats);
+        const statsExport = isPlainObject(backup.statsExport) ? {
+          totals: sanitizeStats(backup.statsExport.totals),
+          batchIds: Array.isArray(backup.statsExport.batchIds) ? backup.statsExport.batchIds.filter((id) => typeof id === 'string') : []
+        } : null;
         clearConfirmations();
-        state.pendingImport = { entries, stats };
+        state.pendingImport = { entries, stats, statsExport };
         setAdminMessage(
           'The backup contains ' + entries.length + ' runs. Restoring REPLACES all data on this device (' +
-          readEntries().length + ' runs now).', 'warn');
+          readEntries().length + ' runs now).' +
+          (statsExport ? '' : ' It has no sharing information: the next sharing file will contain ALL answers on this iPad.'), 'warn');
         const row = document.createElement('div');
         row.className = 'admin-confirm';
         row.innerHTML =
@@ -1456,17 +3227,37 @@
         if (exportButton) {
           try {
             const file = buildExport(exportButton.dataset.export);
+            if (!file) {
+              setAdminMessage(exportButton.dataset.export === 'sharing'
+                ? 'Nothing new to share: every answer on this iPad is already in a sharing file.'
+                : 'There is no earlier sharing file.', 'warn');
+              return;
+            }
             const delivered = await deliverFile(file, exportButton.dataset.mode);
-            if (delivered && file.countsAsExport) {
-              const meta = readMeta();
-              meta.lastExportedAt = Date.now();
-              store.write('meta', meta);
+            if (delivered) {
+              if (file.countsAsExport) {
+                const meta = readMeta();
+                meta.lastExportedAt = Date.now();
+                writeMeta(meta);
+              }
+              if (file.kind === 'sharing') commitSharingExport(file);
               renderAdminPanel();
             }
-            setAdminMessage(delivered ? 'Exported: ' + file.filename : 'Export cancelled.', delivered ? 'ok' : '');
+            setAdminMessage(!delivered ? 'Export cancelled.'
+              : file.kind === 'sharing' ? 'Exported: ' + file.filename + ' - now upload it to the data folder of the website.'
+              : 'Exported: ' + file.filename, delivered ? 'ok' : '');
           } catch (error) {
             setAdminMessage('Export failed: ' + error.message, 'error');
           }
+          return;
+        }
+
+        if (e.target.closest('#admin-reload-shared')) {
+          setAdminMessage('Loading the shared statistics ...');
+          await loadSharedStats();
+          renderAdminPanel();
+          setAdminMessage(state.shared && state.shared.error ? 'Could not reach the website: ' + state.shared.error : 'Shared statistics reloaded.',
+            state.shared && state.shared.error ? 'error' : 'ok');
           return;
         }
   
@@ -1485,11 +3276,15 @@
         if (e.target.closest('#admin-import')) { elements.adminImportFile.click(); return; }
   
         if (e.target.closest('[data-confirm-import]') && state.pendingImport) {
-          const { entries, stats } = state.pendingImport;
+          const { entries, stats, statsExport } = state.pendingImport;
           clearConfirmations();
           try {
             store.write('entries', entries);
             store.write('stats', stats);
+            const meta = readMeta();
+            if (statsExport) meta.statsExported = statsExport; else delete meta.statsExported;
+            delete meta.lastBatch;
+            writeMeta(meta);
             setAdminMessage('Backup restored: ' + entries.length + ' runs.', 'ok');
           } catch (error) { setAdminMessage('Restore failed: ' + error.message, 'error'); }
           renderAdminPanel();
@@ -1503,6 +3298,10 @@
             try {
               store.write('entries', []);
               store.write('stats', {});
+              const meta = readMeta();
+              delete meta.statsExported;
+              delete meta.lastBatch;
+              writeMeta(meta);
               setAdminMessage('All data deleted.', 'ok');
             } catch (error) { setAdminMessage('Delete failed: ' + error.message, 'error'); }
             renderAdminPanel();
@@ -1540,7 +3339,12 @@
       document.addEventListener('pointerdown', () => {
         requestPersistentStorage();
         if (!state.wakeLock) requestWakeLock();
+        if (state.keyNav) { // a touch (or mouse click) ends keyboard mode
+          state.keyNav = false;
+          updateCursor(false);
+        }
       }, { capture: true, passive: true });
+      document.addEventListener('keydown', handleQuizKeydown);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') requestWakeLock();
       });
@@ -1561,6 +3365,8 @@
     renderKeyboard();
     renderNameDisplay();
     registerServiceWorker();
+    state.shared = readSharedCache();
+    window.addEventListener('online', loadSharedStats);
     loadQuizData();
   })();
   </script>
